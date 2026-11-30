@@ -31,24 +31,45 @@ Using the midpoint heading $\theta + \Delta \theta/2$ reduces error during
 turns. Encoder-based dead reckoning accumulates error over time because of wheel
 slip, uneven surfaces, and measurement errors.
 
-Example C++ implementation:
+The pose should be updated frequently to minimize errors, but not too frequently
+that it uses unnecessary CPU time. In this implemention, the pose is updated at
+the same frequency as the PID controller.
 
 ```cpp
 
-struct Pose {
-    double x = 0.0;       // cm
-    double y = 0.0;       // cm
-    double heading = 0.0; // radians
+struct RobotPose {
+  float x;      // X position [cm]
+  float y;      // Y position [cm]
+  float theta;  // Heading [rad]
+  float s;      // Total distance traveled [cm]
 };
 
-void updatePose(Pose& pose, double leftDistance, double rightDistance,
-								double wheelBase) {
-	const double distance = (rightDistance + leftDistance) / 2.0;
-	const double turn = (rightDistance - leftDistance) / wheelBase;
-	const double midpointHeading = pose.heading + turn / 2.0;
+void updatePID(long speed_l, long speed_r, bool report) {
+    
+    ...
+    // Update robot pose
+    float delta_s_l = (curr_enc_l - last_enc_l) / TICKS_PER_CM;  // Distance traveled by left wheel [cm]
+    float delta_s_r = (curr_enc_r - last_enc_r) / TICKS_PER_CM;  // Distance traveled by right wheel [cm]
+    float delta_s = (delta_s_l + delta_s_r) / 2.0;  // Average distance traveled [cm]
+    float half_delta_theta = (delta_s_r - delta_s_l) / TRACK_WIDTH / 2.0;  // Change in heading [radians]
 
-	pose.x += distance * std::cos(midpointHeading);
-	pose.y += distance * std::sin(midpointHeading);
-	pose.heading += turn;
+    // Update position using the midpoint method for better accuracy
+    robot_pose.x += delta_s * cos(robot_pose.theta + half_delta_theta);
+    robot_pose.y += delta_s * sin(robot_pose.theta + half_delta_theta);
+
+    // Update heading based on total encoder difference to minimize drift
+    robot_pose.theta = (enc_r.read() - enc_l.read()) / TICKS_PER_CM / TRACK_WIDTH;
+    ...
+
 }
 ```
+
+## Instructions
+
+Download the updated `motor_control.h` library and replace the following
+quantities with your own values from previous milestones:
+
+- Arduino pin numbers
+- `TICKS_PER_CM`
+- `TRACK_WIDTH`
+- PID controller gains

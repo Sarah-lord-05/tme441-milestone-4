@@ -1,9 +1,24 @@
-/* Motor Control Library
-*  Utilities for configuring and controlling DC motors.
+/* Motor Control Library Utilities for configuring and controlling DC motors.
+*  Includes PID feedback control and dead reckoning for robot pose estimation.
 *
 *  @author Matthew Ford
-*  @version 2024.1
+*  @version 2026
 */
+
+// Define robot pose struct
+struct RobotPose {
+  float x;      // X position [cm]
+  float y;      // Y position [cm]
+  float theta;  // Heading [rad]
+  float s;      // Total distance traveled [cm]
+};
+
+// Define robot pose variables
+RobotPose robot_pose = {0, 0, 0, 0};  // Initialize to origin
+
+// Define constants used for dead reckoning
+const float TICKS_PER_CM = 130.0;  // Number of encoder ticks per centimeter of travel
+const float TRACK_WIDTH = 15.0;    // Distance between wheels [cm]
 
 // Define motor control pins
 #define RMOTOR 0
@@ -22,8 +37,8 @@
 
 /* Global variables for PID motor control. You will need to tune these
 *  parameters for your own robot. */
-const float K_P = 0.05;    // Proportional gain
-const float K_I = 0.001;  // Integral gain
+const float K_P = 0.00;    // Proportional gain
+const float K_I = 0.000;  // Integral gain
 const float K_D = 0.0;    // Derivative gain (damping)
 const long max_err_i = 255 / K_I;
 
@@ -137,6 +152,22 @@ void updatePID(long speed_l, long speed_r, bool report) {
     int u_l = constrain(int(u_P_l + u_I_l + u_D_l), -255, 255);
     int u_r = constrain(int(u_P_r + u_I_r + u_D_r), -255, 255);
 
+    // Update robot pose
+    float delta_s_l = (curr_enc_l - last_enc_l) / TICKS_PER_CM;  // Distance traveled by left wheel [cm]
+    float delta_s_r = (curr_enc_r - last_enc_r) / TICKS_PER_CM;  // Distance traveled by right wheel [cm]
+    float delta_s = (delta_s_l + delta_s_r) / 2.0;  // Average distance traveled [cm]
+    float half_delta_theta = (delta_s_r - delta_s_l) / TRACK_WIDTH / 2.0;  // Change in heading [radians]
+
+    // Update position using the midpoint method for better accuracy
+    robot_pose.x += delta_s * cos(robot_pose.theta + half_delta_theta);
+    robot_pose.y += delta_s * sin(robot_pose.theta + half_delta_theta);
+
+    // Update heading based on total encoder difference to minimize drift
+    robot_pose.theta = (enc_r.read() - enc_l.read()) / TICKS_PER_CM / TRACK_WIDTH;
+
+    // Update total distance traveled
+    robot_pose.s += delta_s;
+
     // Update "memory" variables
     last_enc_l = curr_enc_l;
     last_enc_r = curr_enc_r;
@@ -160,14 +191,14 @@ void updatePID(long speed_l, long speed_r, bool report) {
       Serial.print(u_l);
       Serial.print(", voltage_r:");
       Serial.println(u_r);
+      Serial.print(", position: x=");
+      Serial.print(robot_pose.x);
+      Serial.print(", y=");
+      Serial.print(robot_pose.y);
+      Serial.print(", theta=");
+      Serial.println(robot_pose.theta);
 
       last_pid_rep_time = curr_time;
     }
   }
-}
-
-// Reset integral error
-void resetI() {
-  err_int_l = 0;
-  err_int_r = 0;
 }
