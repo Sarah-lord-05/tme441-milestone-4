@@ -20,12 +20,12 @@ measurements. For a two-wheel differential-drive robot, let $s_L$ and $s_R$ be
 the distances traveled by the left and right wheels, $b$ the distance between
 the wheels, and $(x, y, \theta)$ the robot pose. The difference equations are:
 
-$$ \Delta s  = (\Delta s_L + \Delta s_R) / 2 \\
-\Delta \theta  = (\Delta s_R - \Delta s_L) / b \\
-x'  = x + \Delta s \cos(\theta + \Delta \theta / 2) \\
-y'  = y + \Delta s \sin(\theta + \Delta \theta / 2) \\
-\theta'  = \theta + \Delta \theta \\
-$$
+$$ \Delta s  = (\Delta s_L + \Delta s_R) / 2 $$
+$$\Delta \theta  = (\Delta s_R - \Delta s_L) / b $$
+$$x'  = x + \Delta s \cos(\theta + \Delta \theta / 2) $$
+$$y'  = y + \Delta s \sin(\theta + \Delta \theta / 2) $$
+$$\theta'  = \theta + \Delta \theta $$
+
 
 Using the midpoint heading $\theta + \Delta \theta/2$ reduces error during
 turns. Encoder-based dead reckoning accumulates error over time because of wheel
