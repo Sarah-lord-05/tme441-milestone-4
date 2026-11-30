@@ -66,10 +66,18 @@ void updatePID(long speed_l, long speed_r, bool report) {
 
 ## Instructions
 
-Download the updated `motor_control.h` library and replace the following
-quantities with your own values from previous milestones:
+1. Create your own public GitHub repository called `tme441-milestone-4` and
+   invite all of your teammates as collaborators.
 
-- Arduino pin numbers
-- `TICKS_PER_CM`
-- `TRACK_WIDTH`
-- PID controller gains
+2. Download the updated `motor_control.h` library and replace the following
+   quantities with your own values from previous milestones:
+    - Arduino pin numbers
+    - `TICKS_PER_CM`
+    - `TRACK_WIDTH`
+    - PID controller gains
+
+3. Create a main sketch file `tme441-milestone-4.ino` **or** copy and rename your
+   main sketch file from Milestone 3.
+
+4. Copy any other `*.ino` files from Milestone 3 including functions for driving,
+   navigation, sensors and camera, and object manipulation.
