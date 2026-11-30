@@ -22,8 +22,8 @@ the wheels, and $(x, y, \theta)$ the robot pose. The difference equations are:
 
 $$ \Delta s  = (\Delta s_L + \Delta s_R) / 2 $$
 $$\Delta \theta  = (\Delta s_R - \Delta s_L) / b $$
-$$x'  = x + \Delta s \cos(\theta + \Delta \theta / 2) $$
-$$y'  = y + \Delta s \sin(\theta + \Delta \theta / 2) $$
+$$x'  = x + (\Delta s) \cos(\theta + \Delta \theta / 2) $$
+$$y'  = y + (\Delta s) \sin(\theta + \Delta \theta / 2) $$
 $$\theta'  = \theta + \Delta \theta $$
 
 Using the midpoint heading $\theta + \Delta \theta/2$ reduces error during
