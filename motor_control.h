@@ -17,7 +17,7 @@ struct RobotPose {
 RobotPose robot_pose = {0, 0, 0, 0};  // Initialize to origin
 
 // Define constants used for dead reckoning
-const float TICKS_PER_CM = 130.0;  // Number of encoder ticks per centimeter of travel
+const float TICKS_PER_CM = 65.0;  // Number of encoder ticks per centimeter of travel
 const float TRACK_WIDTH = 15.0;    // Distance between wheels [cm]
 
 // Define motor control pins
@@ -163,7 +163,7 @@ void updatePID(long speed_l, long speed_r, bool report) {
     robot_pose.y += delta_s * sin(robot_pose.theta + half_delta_theta);
 
     // Update heading based on total encoder difference to minimize drift
-    robot_pose.theta = (enc_r.read() - enc_l.read()) / TICKS_PER_CM / TRACK_WIDTH / 2.0;
+    robot_pose.theta = (enc_r.read() - enc_l.read()) / TICKS_PER_CM / TRACK_WIDTH;
 
     // Update total distance traveled
     robot_pose.s += delta_s;
