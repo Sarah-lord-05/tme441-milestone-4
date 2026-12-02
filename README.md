@@ -69,19 +69,24 @@ Configure your Huskylens to track the following April tags below:
 
 <table>
   <tr>
-    <td align="center"><img src="april-tags/tag36h11_4.png" alt="tag36h11_4" width="120"><br><code>tag36h11_4</code></td>
-    <td align="center"><img src="april-tags/tag36h11_5.png" alt="tag36h11_5" width="120"><br><code>tag36h11_5</code></td>
-    <td align="center"><img src="april-tags/tag36h11_6.png" alt="tag36h11_6" width="120"><br><code>tag36h11_6</code></td>
+    <td align="center"><img src="april-tags/tag36h11_1.png" alt="tag36h11_1" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_2.png" alt="tag36h11_2" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_3.png" alt="tag36h11_3" width="180"></td>
   </tr>
   <tr>
-    <td align="center"><img src="april-tags/tag36h11_7.png" alt="tag36h11_7" width="120"><br><code>tag36h11_7</code></td>
-    <td align="center"><img src="april-tags/tag36h11_8.png" alt="tag36h11_8" width="120"><br><code>tag36h11_8</code></td>
-    <td align="center"><img src="april-tags/tag36h11_9.png" alt="tag36h11_9" width="120"><br><code>tag36h11_9</code></td>
+    <td align="center"><img src="april-tags/tag36h11_4.png" alt="tag36h11_4" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_5.png" alt="tag36h11_5" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_6.png" alt="tag36h11_6" width="180"></td>
   </tr>
   <tr>
-    <td align="center"><img src="april-tags/tag36h11_10.png" alt="tag36h11_10" width="120"><br><code>tag36h11_10</code></td>
-    <td align="center"><img src="april-tags/tag36h11_11.png" alt="tag36h11_11" width="120"><br><code>tag36h11_11</code></td>
-    <td align="center"><img src="april-tags/tag36h11_12.png" alt="tag36h11_12" width="120"><br><code>tag36h11_12</code></td>
+    <td align="center"><img src="april-tags/tag36h11_7.png" alt="tag36h11_7" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_8.png" alt="tag36h11_8" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_9.png" alt="tag36h11_9" width="180"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="april-tags/tag36h11_10.png" alt="tag36h11_10" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_11.png" alt="tag36h11_11" width="180"></td>
+    <td align="center"><img src="april-tags/tag36h11_12.png" alt="tag36h11_12" width="180"></td>
   </tr>
 </table>
 
