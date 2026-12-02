@@ -65,7 +65,7 @@ struct RobotPose {
 
 ## Configuration
 
-Configure your Huskylens to track the following April tags below:
+Configure your Huskylens to track the April tags below. Make sure to start from the first April tag (`TAG36H11-1`) to calibrate each tag correctly in order. Use the following guide ([link](https://www.dfrobot.com/blog-13457.html?srsltid=AY6E960rshlT9S-poaJeSadM3SKI--pAFmT5GUpqoNRq6440knZfCMS2)) for a quick refresher on setting up your Huskylens.
 
 | ![tag36h11_1](april-tags/tag36h11_1.png) | ![tag36h11_2](april-tags/tag36h11_2.png) | ![tag36h11_3](april-tags/tag36h11_3.png) |
 |:---:|:---:|:---:|
