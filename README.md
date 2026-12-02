@@ -62,3 +62,14 @@ struct RobotPose {
 
 4. Copy any other `*.ino` files from Milestone 3 including functions for driving,
    navigation, sensors and camera, and object manipulation.
+
+## Configuration
+
+Configure your Huskylens to track the April tags below. Make sure to start from the first April tag (`TAG36H11-1`) to calibrate each tag correctly in order. Use the following guide ([link](https://www.dfrobot.com/blog-13457.html?srsltid=AY6E960rshlT9S-poaJeSadM3SKI--pAFmT5GUpqoNRq6440knZfCMS2)) for a quick refresher on setting up your Huskylens.
+
+| ![tag36h11_1](april-tags/tag36h11_1.png) | ![tag36h11_2](april-tags/tag36h11_2.png) | ![tag36h11_3](april-tags/tag36h11_3.png) |
+|:---:|:---:|:---:|
+| ![tag36h11_4](april-tags/tag36h11_4.png) | ![tag36h11_5](april-tags/tag36h11_5.png) | ![tag36h11_6](april-tags/tag36h11_6.png) |
+| ![tag36h11_7](april-tags/tag36h11_7.png) | ![tag36h11_8](april-tags/tag36h11_8.png) | ![tag36h11_9](april-tags/tag36h11_9.png) |
+| ![tag36h11_10](april-tags/tag36h11_10.png) | ![tag36h11_11](april-tags/tag36h11_11.png) | ![tag36h11_12](april-tags/tag36h11_12.png) |
+
