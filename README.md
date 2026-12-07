@@ -1,75 +1,61 @@
-# Milestone 4 - Putting it all together
+# TME 441 Milestone 4
 
-At Milestone 4, your robot is capable of completing a complex task including
-autonomous navigation,decision-making, and object manipulation.
-
-See Canvas for detailed specifications.
+This Arduino sketch searches a 150 cm square play pen for HuskyLens AprilTags,
+grips each detected block, rotates it 180 degrees in the air, releases it at
+the nearest boundary, and returns to the starting position and heading.
 
 ## Files
 
-- `tme441-milestone4.ino`: Main sketch file template
-- `motor_control.h`: Updating motor control library with dead reckoning
+- `tme441-milestone-4.ino` initializes the hardware and starts the mission.
+- `motor_control.h` implements motor PID control and encoder dead reckoning.
+- `driving.ino` provides heading, distance, and point-to-point motion.
+- `navigation.ino` sweeps the play pen and routes each held block to its nearest
+  boundary.
+- `sensors.ino` and `sensors.h` configure the HuskyLens for AprilTag recognition
+  and estimate tag range and bearing.
+- `manipulation.ino` controls the gripper and 180-degree wrist rotation.
+- `april-tags/` contains the configured TAG36H11 tag images.
 
-## Dead reckoning
+## Hardware setup before running
 
-In this milestone, your robot will need to keep track of its position so it can
-scan the map without relying on April tags.
+The starter motor header's encoder geometry and PID gains are placeholders.
+Set the pin assignments, `TICKS_PER_CM`, `TRACK_WIDTH`, and PID gains in
+`motor_control.h` to the values calibrated for your robot. The sketch refuses
+to start moving while the proportional gain is zero or the encoder geometry is
+invalid; do not remove this check as a substitute for tuning.
 
-Dead reckoning estimates a robot's pose from its previous pose and wheel encoder
-measurements. For a two-wheel differential-drive robot, let $s_L$ and $s_R$ be
-the distances traveled by the left and right wheels, $b$ the distance between
-the wheels, and $(x, y, \theta)$ the robot pose. The difference equations are:
+Install the Arduino `Encoder`, `HuskyLens`, and `Servo` libraries. Connect the
+HuskyLens over I2C and configure its AprilTag recognition mode with the tags
+used in the play pen. The camera defaults assume 320-pixel image coordinates,
+a 5 cm printed tag, and a 250-pixel focal length; calibrate these values in
+`sensors.ino` against a measured tag before relying on range estimates.
 
-$$ \Delta s  = (\Delta s_L + \Delta s_R) / 2 $$
-$$\Delta \theta  = (\Delta s_R - \Delta s_L) / b $$
-$$x'  = x + (\Delta s) \cos(\theta + \Delta \theta / 2) $$
-$$y'  = y + (\Delta s) \sin(\theta + \Delta \theta / 2) $$
-$$\theta'  = \theta + \Delta \theta $$
+The gripper and wrist are assumed to be servos on pins 11 and 12. Adjust those
+pins and the servo angles in `manipulation.ino` to match the gripper's open,
+closed, wrist-home, and 180-degree flip positions. Verify the mechanism on a
+secured test block before running the full search.
 
-Using the midpoint heading $\theta + \Delta \theta/2$ reduces error during
-turns. Encoder-based dead reckoning accumulates error over time because of wheel
-slip, uneven surfaces, and measurement errors.
+## Search and removal behavior
 
-The pose should be updated frequently to minimize errors, but not too frequently
-that it uses unnecessary CPU time. In this implemention, the pose is updated at
-the same frequency as the PID controller.
+The robot sweeps parallel lanes with an 18 cm edge margin and 25 cm spacing.
+When a previously unseen tag is detected, its camera-relative range and
+bearing estimate determine an approach point. After the flip-and-release
+sequence, the robot drives in a straight line to the closest play-pen edge and
+resumes the interrupted lane. Each tag ID is handled once, up to four blocks.
+After the full sweep it returns to `(0, 0)` with heading zero.
 
-The pose is stored in a global variable `robot_pose`:
+Dead reckoning accumulates error from wheel slip and calibration inaccuracies.
+Test the scan margins, camera calibration, gripper offsets, and boundary route
+with the robot raised or at low speed before using the play pen.
 
-```cpp
-struct RobotPose {
-  float x;      // X position [cm]
-  float y;      // Y position [cm]
-  float theta;  // Heading [rad]
-  float s;      // Total distance traveled [cm]
-};
-```
+## AprilTag setup
 
-## Instructions
-
-1. Create your own public GitHub repository called `tme441-milestone-4` and
-   invite all of your teammates as collaborators.
-
-2. Download the updated `motor_control.h` library and replace the following
-   quantities with your own values from previous milestones:
-    - Arduino pin numbers
-    - `TICKS_PER_CM`
-    - `TRACK_WIDTH`
-    - PID controller gains
-
-3. Create a main sketch file `tme441-milestone-4.ino` **or** copy and rename your
-   main sketch file from Milestone 3.
-
-4. Copy any other `*.ino` files from Milestone 3 including functions for driving,
-   navigation, sensors and camera, and object manipulation.
-
-## Configuration
-
-Configure your Huskylens to track the April tags below. Make sure to start from the first April tag (`TAG36H11-1`) to calibrate each tag correctly in order. Use the following guide ([link](https://www.dfrobot.com/blog-13457.html?srsltid=AY6E960rshlT9S-poaJeSadM3SKI--pAFmT5GUpqoNRq6440knZfCMS2)) for a quick refresher on setting up your Huskylens.
+Configure the HuskyLens to recognize the tags below in order, starting with
+`TAG36H11-1`, to calibrate each ID:
+[HuskyLens setup guide](https://www.dfrobot.com/blog-13457.html).
 
 | ![tag36h11_1](april-tags/tag36h11_1.png) | ![tag36h11_2](april-tags/tag36h11_2.png) | ![tag36h11_3](april-tags/tag36h11_3.png) |
 |:---:|:---:|:---:|
 | ![tag36h11_4](april-tags/tag36h11_4.png) | ![tag36h11_5](april-tags/tag36h11_5.png) | ![tag36h11_6](april-tags/tag36h11_6.png) |
 | ![tag36h11_7](april-tags/tag36h11_7.png) | ![tag36h11_8](april-tags/tag36h11_8.png) | ![tag36h11_9](april-tags/tag36h11_9.png) |
 | ![tag36h11_10](april-tags/tag36h11_10.png) | ![tag36h11_11](april-tags/tag36h11_11.png) | ![tag36h11_12](april-tags/tag36h11_12.png) |
-
